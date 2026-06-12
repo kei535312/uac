@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEISHA / 名車倶楽部 — VI & UI Concept</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ivory:#f1ece0;
+  --cream:#e8e1cf;
+  --paper:#f6f2e7;
+  --ink:#1a1a17;
+  --char:#2c2a25;
+  --mute:#7a7468;
+  --line:#cfc7b3;
+  --olive:#3d4226;
+  --rust:#a14a2a;
+  --gold:#b9923f;
+}
+html,body{background:var(--ivory);color:var(--ink);font-family:'Inter','Shippori Mincho',serif;-webkit-font-smoothing:antialiased}
+.serif{font-family:'Cormorant Garamond',serif;font-weight:400;letter-spacing:.01em}
+.mincho{font-family:'Shippori Mincho',serif}
+.mono{font-family:'Inter',sans-serif;letter-spacing:.18em;text-transform:uppercase;font-size:11px}
+
+/* ───────── Top Bar ───────── */
+.topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 32px;background:var(--ivory);border-bottom:1px solid var(--line)}
+.topbar .brand{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.32em;font-weight:500}
+.topbar nav{display:flex;gap:28px}
+.topbar nav a{color:var(--char);text-decoration:none;font-size:12px;letter-spacing:.22em;text-transform:uppercase}
+.topbar nav a:hover{color:var(--rust)}
+.topbar .right{display:flex;gap:14px;align-items:center}
+.icon-btn{width:34px;height:34px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;color:var(--char);cursor:pointer}
+
+/* ───────── Hero ───────── */
+.hero{position:relative;padding:80px 32px 100px;text-align:center;border-bottom:1px solid var(--line)}
+.hero .kana{font-size:11px;letter-spacing:.5em;color:var(--mute);margin-bottom:24px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(56px,9vw,140px);line-height:.95;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--rust)}
+.hero .sub-jp{font-family:'Shippori Mincho',serif;margin-top:18px;font-size:14px;letter-spacing:.4em;color:var(--char)}
+.hero .meta{display:flex;justify-content:center;gap:48px;margin-top:48px;font-size:11px;letter-spacing:.25em;color:var(--mute);text-transform:uppercase}
+.hero .meta span b{color:var(--ink);display:block;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;letter-spacing:0;text-transform:none;margin-bottom:4px}
+.hero::before{content:'';position:absolute;left:32px;top:50%;transform:translateY(-50%);width:1px;height:60%;background:var(--line)}
+.hero::after{content:'';position:absolute;right:32px;top:50%;transform:translateY(-50%);width:1px;height:60%;background:var(--line)}
+.hero .corner{position:absolute;font-size:10px;letter-spacing:.3em;color:var(--mute);text-transform:uppercase}
+.hero .corner.tl{top:24px;left:48px}
+.hero .corner.tr{top:24px;right:48px}
+.hero .corner.bl{bottom:24px;left:48px}
+.hero .corner.br{bottom:24px;right:48px}
+
+/* ───────── Section ───────── */
+.section{padding:96px 48px;border-bottom:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:56px;padding-bottom:18px;border-bottom:1px solid var(--char)}
+.section-head h2{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:400;letter-spacing:-.005em}
+.section-head h2 em{font-style:italic;color:var(--rust);font-weight:300}
+.section-head .num{font-size:11px;letter-spacing:.3em;color:var(--mute)}
+
+/* ───────── VI: Logo ───────── */
+.vi-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.vi-cell{background:var(--paper);padding:56px}
+.vi-cell.dark{background:var(--ink);color:var(--ivory)}
+.vi-cell .label{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);margin-bottom:28px}
+.vi-cell.dark .label{color:#8c8675}
+
+.logo-mark{display:flex;flex-direction:column;align-items:center;gap:14px}
+.logo-circle{width:140px;height:140px;border-radius:50%;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;position:relative}
+.logo-circle::before{content:'';position:absolute;inset:8px;border-radius:50%;border:1px solid currentColor;opacity:.4}
+.logo-circle .m-char{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:300;font-style:italic}
+.logo-type{font-family:'Cormorant Garamond',serif;font-size:34px;letter-spacing:.32em;font-weight:500}
+.logo-jp{font-family:'Shippori Mincho',serif;font-size:12px;letter-spacing:.5em;color:var(--mute)}
+
+.lockup{display:flex;flex-direction:column;gap:36px}
+.lockup-item{display:flex;align-items:center;gap:20px;padding-bottom:20px;border-bottom:1px dashed var(--line)}
+.lockup-item:last-child{border-bottom:none}
+.lockup-circle{width:38px;height:38px;border-radius:50%;border:1px solid currentColor;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;flex-shrink:0}
+.lockup-text{font-family:'Cormorant Garamond',serif;letter-spacing:.3em;font-size:18px}
+.lockup-jp{font-family:'Shippori Mincho',serif;font-size:11px;color:var(--mute);margin-top:2px;letter-spacing:.3em}
+
+/* ───────── Palette ───────── */
+.palette{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.swatch{aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;border:1px solid var(--line);position:relative}
+.swatch .sw-num{position:absolute;top:14px;left:14px;font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.7)}
+.swatch .sw-name{font-family:'Cormorant Garamond',serif;font-size:18px;letter-spacing:.05em}
+.swatch .sw-hex{font-size:10px;letter-spacing:.2em;margin-top:2px;text-transform:uppercase}
+.swatch.light{color:var(--char)}
+.swatch.light .sw-num{color:var(--mute)}
+
+/* ───────── Type ───────── */
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.type-block{border-top:1px solid var(--char);padding-top:18px}
+.type-meta{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.25em;color:var(--mute);text-transform:uppercase;margin-bottom:18px}
+.type-display{font-family:'Cormorant Garamond',serif;font-size:96px;line-height:1;font-weight:300;margin-bottom:12px}
+.type-display em{font-style:italic;color:var(--rust)}
+.type-display.jp{font-family:'Shippori Mincho',serif;font-size:72px}
+.type-spec{font-size:12px;color:var(--mute);line-height:1.8}
+
+/* ───────── UI: Browse / Listing ───────── */
+.browser-frame{border:1px solid var(--char);background:var(--paper);overflow:hidden;box-shadow:0 24px 60px -30px rgba(0,0,0,.35)}
+.browser-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:var(--cream);border-bottom:1px solid var(--line)}
+.browser-bar .dot{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.browser-bar .url{flex:1;margin-left:14px;font-size:11px;color:var(--mute);letter-spacing:.1em;font-family:'Inter',monospace}
+
+/* listing */
+.list-header{display:flex;justify-content:space-between;align-items:flex-end;padding:48px 48px 24px;border-bottom:1px solid var(--line)}
+.list-header h3{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;letter-spacing:-.01em}
+.list-header h3 em{font-style:italic;color:var(--rust)}
+.list-header .filters{display:flex;gap:6px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.filter-chip{padding:7px 14px;border:1px solid var(--line);border-radius:999px;color:var(--char);cursor:pointer}
+.filter-chip.active{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+
+.car-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.car-card{background:var(--paper);padding:24px;position:relative;cursor:pointer;transition:background .3s}
+.car-card:hover{background:#fbf7eb}
+.car-img{aspect-ratio:4/3;background:linear-gradient(135deg,#d6cdb6,#b3a98e);border-radius:2px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;letter-spacing:.2em;position:relative;overflow:hidden}
+.car-img.gradient-1{background:linear-gradient(135deg,#7c8366 0%,#3d4226 100%)}
+.car-img.gradient-2{background:linear-gradient(135deg,#c8a886 0%,#8a6a48 100%)}
+.car-img.gradient-3{background:linear-gradient(135deg,#5e6d7a 0%,#2c3a47 100%)}
+.car-img.gradient-4{background:linear-gradient(135deg,#a14a2a 0%,#6e2f15 100%)}
+.car-img.gradient-5{background:linear-gradient(135deg,#b9923f 0%,#7d621d 100%)}
+.car-img.gradient-6{background:linear-gradient(135deg,#3e3e3a 0%,#1a1a17 100%)}
+.car-img .badge{position:absolute;top:12px;left:12px;background:rgba(241,236,224,.94);color:var(--ink);font-size:9px;padding:5px 10px;letter-spacing:.25em;text-transform:uppercase}
+.car-img .heart{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:rgba(241,236,224,.92);display:flex;align-items:center;justify-content:center;color:var(--char);font-size:14px}
+.car-meta-top{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.25em;color:var(--mute);text-transform:uppercase;margin:18px 0 6px}
+.car-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:500;line-height:1.15;margin-bottom:2px}
+.car-sub{font-family:'Shippori Mincho',serif;font-size:11px;color:var(--mute);letter-spacing:.2em;margin-bottom:14px}
+.car-row{display:flex;justify-content:space-between;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--mute);letter-spacing:.1em}
+.car-row .price{font-family:'Cormorant Garamond',serif;color:var(--ink);font-size:18px;letter-spacing:.02em;font-weight:500}
+
+/* ───────── UI: Detail ───────── */
+.detail-wrap{padding:0}
+.detail-hero{position:relative;aspect-ratio:21/9;background:linear-gradient(135deg,#3d4226 0%,#1f2213 100%);overflow:hidden}
+.detail-hero::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%,rgba(255,220,170,.18),transparent 60%)}
+.detail-hero .tag{position:absolute;top:20px;left:24px;font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.7);text-transform:uppercase}
+.detail-hero .tag-r{position:absolute;top:20px;right:24px;font-size:10px;letter-spacing:.3em;color:rgba(255,255,255,.7);text-transform:uppercase}
+.detail-hero .car-svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62%;opacity:.85}
+.detail-hero .pager{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.detail-hero .pager span{width:36px;height:2px;background:rgba(255,255,255,.25)}
+.detail-hero .pager span.on{background:#fff}
+
+.detail-body{display:grid;grid-template-columns:1.6fr 1fr;gap:48px;padding:48px 48px 64px}
+.detail-left .crumb{font-size:10px;letter-spacing:.3em;color:var(--mute);text-transform:uppercase;margin-bottom:16px}
+.detail-left h2{font-family:'Cormorant Garamond',serif;font-size:64px;font-weight:300;line-height:1;letter-spacing:-.015em}
+.detail-left h2 em{font-style:italic;color:var(--rust)}
+.detail-left .jp-name{font-family:'Shippori Mincho',serif;font-size:14px;letter-spacing:.4em;color:var(--mute);margin-top:14px;margin-bottom:28px}
+.detail-left p{font-size:13px;line-height:2;color:var(--char);max-width:520px}
+
+.spec-table{margin-top:36px;border-top:1px solid var(--char)}
+.spec-row{display:grid;grid-template-columns:140px 1fr 90px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.spec-row .k{font-size:10px;letter-spacing:.3em;color:var(--mute);text-transform:uppercase}
+.spec-row .v{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500}
+.spec-row .v-jp{font-family:'Shippori Mincho',serif;font-size:11px;color:var(--mute);text-align:right;letter-spacing:.2em}
+
+.detail-right{position:sticky;top:80px;align-self:start}
+.price-card{background:var(--paper);border:1px solid var(--line);padding:28px}
+.price-card .label{font-size:10px;letter-spacing:.3em;color:var(--mute);text-transform:uppercase;margin-bottom:8px}
+.price-card .price{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:400;letter-spacing:-.01em;line-height:1}
+.price-card .price small{font-size:14px;color:var(--mute);margin-left:4px}
+.price-card .tax{font-size:11px;color:var(--mute);margin-top:6px;letter-spacing:.15em}
+.price-card .divider{height:1px;background:var(--line);margin:24px 0}
+.price-card .seller{display:flex;gap:12px;align-items:center;margin-bottom:20px}
+.seller-ava{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#3d4226,#7c8366);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px}
+.seller-meta .n{font-family:'Cormorant Garamond',serif;font-size:16px}
+.seller-meta .loc{font-size:10px;color:var(--mute);letter-spacing:.2em;text-transform:uppercase;margin-top:2px}
+.btn{display:block;width:100%;padding:16px;text-align:center;font-size:11px;letter-spacing:.35em;text-transform:uppercase;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--ivory);margin-bottom:10px;font-family:'Inter',sans-serif}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.rust{background:var(--rust);border-color:var(--rust)}
+
+/* ───────── UI: Search / Filter ───────── */
+.search-panel{display:grid;grid-template-columns:280px 1fr;gap:0;border:1px solid var(--line);background:var(--paper)}
+.search-side{padding:32px;border-right:1px solid var(--line)}
+.search-side h4{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;margin-bottom:24px;padding-bottom:14px;border-bottom:1px solid var(--char)}
+.fset{margin-bottom:28px}
+.fset .ft{font-size:10px;letter-spacing:.3em;color:var(--mute);text-transform:uppercase;margin-bottom:14px}
+.fset label{display:flex;justify-content:space-between;font-size:13px;padding:8px 0;cursor:pointer;color:var(--char)}
+.fset label input{accent-color:var(--rust)}
+.fset label .cnt{font-size:11px;color:var(--mute);font-family:'Cormorant Garamond',serif}
+.range{display:flex;gap:8px;align-items:center}
+.range input{flex:1;border:1px solid var(--line);background:var(--ivory);padding:10px 12px;font-family:'Cormorant Garamond',serif;font-size:14px;outline:none}
+.range span{font-size:10px;color:var(--mute);letter-spacing:.2em}
+
+.search-main{padding:32px}
+.search-bar{display:flex;border:1px solid var(--char);margin-bottom:24px}
+.search-bar input{flex:1;border:none;background:transparent;padding:16px 20px;font-size:14px;outline:none;letter-spacing:.05em}
+.search-bar button{padding:0 28px;background:var(--ink);color:var(--ivory);border:none;font-size:11px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer}
+.search-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.tag-pill{padding:6px 14px;border:1px solid var(--char);font-size:11px;letter-spacing:.18em;display:flex;align-items:center;gap:6px}
+.tag-pill .x{opacity:.5}
+
+.mini-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.mini-card{display:flex;gap:14px;border:1px solid var(--line);padding:12px;background:var(--ivory);cursor:pointer}
+.mini-img{width:120px;height:90px;flex-shrink:0;border-radius:2px}
+.mini-body .mt{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:500;line-height:1.1;margin-bottom:4px}
+.mini-body .mj{font-family:'Shippori Mincho',serif;font-size:10px;color:var(--mute);letter-spacing:.2em}
+.mini-body .mp{font-family:'Cormorant Garamond',serif;font-size:16px;margin-top:8px}
+.mini-body .mmeta{font-size:10px;color:var(--mute);letter-spacing:.18em;margin-top:2px;text-transform:uppercase}
+
+/* ───────── UI: Mobile ───────── */
+.mobile-row{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;justify-items:center}
+.phone{width:280px;height:580px;background:var(--ink);border-radius:38px;padding:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.phone-screen{width:100%;height:100%;background:var(--paper);border-radius:30px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:90px;height:18px;background:var(--ink);border-radius:0 0 12px 12px;z-index:5}
+.m-top{display:flex;justify-content:space-between;align-items:center;padding:32px 18px 14px;font-size:10px;letter-spacing:.2em;color:var(--char)}
+.m-brand{font-family:'Cormorant Garamond',serif;font-size:14px;letter-spacing:.32em;font-weight:500}
+.m-title{padding:0 18px 12px;font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;line-height:1.1}
+.m-title em{font-style:italic;color:var(--rust)}
+.m-sub{padding:0 18px 18px;font-family:'Shippori Mincho',serif;font-size:9px;color:var(--mute);letter-spacing:.3em}
+.m-scroll{flex:1;overflow:hidden;padding:0 18px 18px}
+.m-card{margin-bottom:14px;border:1px solid var(--line);background:var(--ivory);border-radius:6px;overflow:hidden}
+.m-img{height:120px;display:flex;align-items:flex-end;justify-content:space-between;padding:10px;color:#fff;font-size:9px;letter-spacing:.2em}
+.m-body{padding:12px}
+.m-mt{font-family:'Cormorant Garamond',serif;font-size:16px;font-weight:500}
+.m-mj{font-family:'Shippori Mincho',serif;font-size:9px;color:var(--mute);letter-spacing:.2em;margin-top:2px}
+.m-row{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.m-price{font-family:'Cormorant Garamond',serif;font-size:15px;font-weight:600}
+.m-tab{display:flex;justify-content:space-around;padding:14px 18px 26px;border-top:1px solid var(--line);background:var(--ivory)}
+.m-tab .ti{font-size:9px;letter-spacing:.18em;color:var(--mute);text-transform:uppercase;text-align:center}
+.m-tab .ti.on{color:var(--rust)}
+.m-tab .ti .ic{display:block;font-size:16px;margin-bottom:4px}
+
+/* phone 2 - detail */
+.p2-img{height:200px;background:linear-gradient(135deg,#a14a2a 0%,#6e2f15 100%);position:relative;display:flex;align-items:flex-end;padding:14px;color:#fff}
+.p2-img .pg{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:4px}
+.p2-img .pg span{width:18px;height:2px;background:rgba(255,255,255,.3)}
+.p2-img .pg span.on{background:#fff}
+.p2-content{padding:16px 18px}
+.p2-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;line-height:1}
+.p2-title em{font-style:italic;color:var(--rust)}
+.p2-sub{font-family:'Shippori Mincho',serif;font-size:9px;color:var(--mute);letter-spacing:.3em;margin-top:6px}
+.p2-price{font-family:'Cormorant Garamond',serif;font-size:28px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.p2-specs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;font-size:10px}
+.p2-specs div{padding:8px;background:var(--ivory);border:1px solid var(--line)}
+.p2-specs div b{display:block;font-family:'Cormorant Garamond',serif;font-size:14px;color:var(--ink);font-weight:500;margin-top:2px}
+.p2-specs div span{color:var(--mute);letter-spacing:.2em;text-transform:uppercase;font-size:8px}
+.p2-actions{padding:14px 18px;background:var(--ivory);border-top:1px solid var(--line)}
+.p2-actions button{width:100%;padding:12px;background:var(--ink);color:var(--ivory);border:none;font-size:10px;letter-spacing:.32em;text-transform:uppercase}
+
+/* phone 3 - search */
+.p3-search{margin:0 18px;display:flex;border:1px solid var(--char);background:#fff;align-items:center;padding:0 12px}
+.p3-search input{flex:1;border:none;padding:10px 6px;font-size:12px;outline:none;background:transparent}
+.p3-cat{padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.p3-cat .ct{aspect-ratio:1.4/1;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;color:#fff;border-radius:6px;font-family:'Cormorant Garamono',serif}
+.p3-cat .ct .ct-l{font-family:'Cormorant Garamond',serif;font-size:14px}
+.p3-cat .ct .ct-s{font-family:'Shippori Mincho',serif;font-size:8px;letter-spacing:.2em;opacity:.85;margin-top:2px}
+
+/* ───────── Footer ───────── */
+.footer{background:var(--ink);color:var(--ivory);padding:80px 48px 32px;font-family:'Cormorant Garamond',serif}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:48px;margin-bottom:64px}
+.footer .brand-f{font-size:48px;letter-spacing:.28em;font-weight:300;margin-bottom:12px}
+.footer .brand-f em{font-style:italic;color:var(--gold)}
+.footer .tag-f{font-family:'Shippori Mincho',serif;font-size:11px;color:#8c8675;letter-spacing:.4em}
+.footer h5{font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:#8c8675;margin-bottom:18px}
+.footer ul{list-style:none}
+.footer ul li{padding:5px 0;font-size:14px}
+.footer-bot{display:flex;justify-content:space-between;padding-top:24px;border-top:1px solid #2c2a25;font-size:10px;letter-spacing:.25em;color:#8c8675;text-transform:uppercase;font-family:'Inter',sans-serif}
+
+/* responsive */
+@media(max-width:900px){
+  .topbar nav{display:none}
+  .section{padding:64px 24px}
+  .vi-grid,.detail-body,.search-panel,.type-grid,.footer-grid{grid-template-columns:1fr}
+  .car-grid,.mini-cards{grid-template-columns:1fr 1fr}
+  .palette{grid-template-columns:repeat(3,1fr)}
+  .mobile-row{grid-template-columns:1fr}
+  .list-header{flex-direction:column;align-items:flex-start;gap:18px;padding:32px 24px 18px}
+  .list-header .filters{flex-wrap:wrap}
+  .detail-hero .car-svg{width:90%}
+  .hero h1{font-size:54px}
+}
+@media(max-width:560px){
+  .car-grid,.mini-cards{grid-template-columns:1fr}
+  .palette{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ─────────── TOP NAV ─────────── -->
+<div class="topbar">
+  <div class="brand">MEISHA</div>
+  <nav>
+    <a href="#browse">Browse</a>
+    <a href="#detail">Detail</a>
+    <a href="#search">Search</a>
+    <a href="#mobile">Mobile</a>
+    <a href="#vi">Identity</a>
+  </nav>
+  <div class="right">
+    <span class="mono" style="color:var(--mute)">JP / EN</span>
+    <button class="icon-btn">♡</button>
+    <button class="icon-btn">⌕</button>
+  </div>
+</div>
+
+<!-- ─────────── HERO ─────────── -->
+<section class="hero">
+  <div class="corner tl">EST. 2026 — TOKYO</div>
+  <div class="corner tr">VOL. 01 / NO. 06</div>
+  <div class="corner bl">名車倶楽部</div>
+  <div class="corner br">M / E / I / S / H / A</div>
+
+  <div class="kana">M E I S H A &nbsp;·&nbsp; 名 車 倶 楽 部</div>
+  <h1>The <em>Quiet</em> Market<br>for <em>Storied</em> Cars.</h1>
+  <div class="sub-jp">物 語 の あ る 一 台 を、次 の オ ー ナ ー へ。</div>
+
+  <div class="meta">
+    <span><b>1,284</b>Listings</span>
+    <span><b>62</b>Curated Sellers</span>
+    <span><b>34</b>Prefectures</span>
+    <span><b>1957–</b>Era Covered</span>
+  </div>
+</section>
+
+<!-- ─────────── 01 · IDENTITY ─────────── -->
+<section class="section" id="vi">
+  <div class="section-head">
+    <div>
+      <div class="mono" style="color:var(--mute);margin-bottom:8px">01 — Visual Identity</div>
+      <h2>The <em>Mark</em> & The <em>Lockup</em>.</h2>
+    </div>
+    <div class="num">§ 01 / 05</div>
+  </div>
+
+  <div class="vi-grid">
+    <div class="vi-cell">
+      <div class="label">Primary Mark</div>
+      <div class="logo-mark">
+        <div class="logo-circle"><span class="m-char">M</span></div>
+        <div class="logo-type">M E I S H A</div>
+        <div class="logo-jp">名 車 倶 楽 部</div>
+      </div>
+    </div>
+    <div class="vi-cell dark">
+      <div class="label">Lockup Variants</div>
+      <div class="lockup">
+        <div class="lockup-item">
+          <div class="lockup-circle">M</div>
+          <div>
+            <div class="lockup-text">MEISHA</div>
+            <div class="lockup-jp">PRIMARY</div>
+          </div>
+        </div>
+        <div class="lockup-item">
+          <div class="lockup-text">MEISHA · 名車</div>
+          <div class="lockup-jp" style="margin-top:6px">BILINGUAL HORIZONTAL</div>
+        </div>
+        <div class="lockup-item">
+          <div class="lockup-text" style="font-style:italic">Meisha Club</div>
+          <div class="lockup-jp" style="margin-top:6px">EDITORIAL / FOOTER</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 02 · PALETTE ─────────── -->
+<section class="section">
+  <div class="section-head">
+    <div>
+      <div class="mono" style="color:var(--mute);margin-bottom:8px">02 — Colour System</div>
+      <h2>A <em>Considered</em> Palette.</h2>
+    </div>
+    <div class="num">§ 02 / 05</div>
+  </div>
+
+  <div class="palette">
+    <div class="swatch light" style="background:#f1ece0">
+      <div class="sw-num">N° 01</div>
+      <div class="sw-name">Ivory Paper</div>
+      <div class="sw-hex">#F1ECE0</div>
+    </div>
+    <div class="swatch" style="background:#1a1a17;color:#f1ece0">
+      <div class="sw-num">N° 02</div>
+      <div class="sw-name">Ink Black</div>
+      <div class="sw-hex">#1A1A17</div>
+    </div>
+    <div class="swatch" style="background:#3d4226;color:#f1ece0">
+      <div class="sw-num">N° 03</div>
+      <div class="sw-name">British Olive</div>
+      <div class="sw-hex">#3D4226</div>
+    </div>
+    <div class="swatch" style="background:#a14a2a;color:#f1ece0">
+      <div class="sw-num">N° 04</div>
+      <div class="sw-name">Vintage Rust</div>
+      <div class="sw-hex">#A14A2A</div>
+    </div>
+    <div class="swatch" style="background:#b9923f;color:#1a1a17">
+      <div class="sw-num">N° 05</div>
+      <div class="sw-name">Brass Gold</div>
+      <div class="sw-hex">#B9923F</div>
+    </div>
+    <div class="swatch light" style="background:#e8e1cf">
+      <div class="sw-num">N° 06</div>
+      <div class="sw-name">Cream Linen</div>
+      <div class="sw-hex">#E8E1CF</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 03 · TYPOGRAPHY ─────────── -->
+<section class="section">
+  <div class="section-head">
+    <div>
+      <div class="mono" style="color:var(--mute);margin-bottom:8px">03 — Typography</div>
+      <h2>Editorial in <em>Two</em> Voices.</h2>
+    </div>
+    <div class="num">§ 03 / 05</div>
+  </div>
+
+  <div class="type-grid">
+    <div class="type-block">
+      <div class="type-meta"><span>Display — Cormorant Garamond</span><span>EN</span></div>
+      <div class="type-display">Aa<em>Bb</em></div>
+      <div class="type-spec">
+        Cormorant Garamond · Light 300 / Italic / Medium 500<br>
+        見出し・価格表記・ロゴタイプ。<br>
+        Letter-spacing -0.01em for large display. Italic for accent.
+      </div>
+    </div>
+    <div class="type-block">
+      <div class="type-meta"><span>Subhead — Shippori Mincho</span><span>JP</span></div>
+      <div class="type-display jp">明朝</div>
+      <div class="type-spec">
+        Shippori Mincho · Regular 400 / Bold 700<br>
+        和文サブタイトル・キャプション・年代表記。<br>
+        Letter-spacing +0.3〜0.5em for editorial cadence.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 04 · UI / BROWSE ─────────── -->
+<section class="section" id="browse">
+  <div class="section-head">
+    <div>
+      <div class="mono" style="color:var(--mute);margin-bottom:8px">04 — Interface</div>
+      <h2>Browse the <em>Collection</em>.</h2>
+    </div>
+    <div class="num">§ 04 / 05</div>
+  </div>
+
+  <div class="browser-frame">
+    <div class="browser-bar">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="url">meisha.club / collection / vintage</div>
+    </div>
+
+    <div class="list-header">
+      <div>
+        <div class="mono" style="color:var(--mute);margin-bottom:8px">Curated · 1,284 vehicles</div>
+        <h3>Today's <em>Selection</em></h3>
+      </div>
+      <div class="filters">
+        <div class="filter-chip active">All</div>
+        <div class="filter-chip">Vintage</div>
+        <div class="filter-chip">JDM</div>
+        <div class="filter-chip">European</div>
+        <div class="filter-chip">Sport</div>
+        <div class="filter-chip">SUV</div>
+      </div>
+    </div>
+
+    <div class="car-grid">
+      <!-- Card 1 -->
+      <div class="car-card">
+        <div class="car-img gradient-1">
+          <div class="badge">Featured</div>
+          <div class="heart">♡</div>
+          <span>— silhouette · 01 —</span>
+        </div>
+        <div class="car-meta-top"><span>1989 · 走行 38,200km</span><span>N° 01</span></div>
+        <div class="car-title">Mercedes-Benz 560 SEC</div>
+        <div class="car-sub">メ ル セ デ ス · ベ ン ツ</div>
+        <div class="car-row">
+          <span>Tokyo / Setagaya</span>
+          <span class="price">¥6,480,000</span>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="car-card">
+        <div class="car-img gradient-2">
+          <div class="badge">New</div>
+          <div class="heart">♡</div>
+          <span>— silhouette · 02 —</span>
+        </div>
+        <div class="car-meta-top"><span>1972 · 走行 64,800km</span><span>N° 02</span></div>
+        <div class="car-title">Toyota 2000GT MF10</div>
+        <div class="car-sub">ト ヨ タ · 2000 G T</div>
+        <div class="car-row">
+          <span>Kanagawa / Yokohama</span>
+          <span class="price">¥138,000,000</span>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="car-card">
+        <div class="car-img gradient-3">
+          <div class="badge">Reserved</div>
+          <div class="heart">♡</div>
+          <span>— silhouette · 03 —</span>
+        </div>
+        <div class="car-meta-top"><span>1995 · 走行 78,400km</span><span>N° 03</span></div>
+        <div class="car-title">Porsche 993 Carrera</div>
+        <div class="car-sub">ポ ル シ ェ · 9 9 3</div>
+        <div class="car-row">
+          <span>Osaka / Kita-ku</span>
+          <span class="price">¥12,800,000</span>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="car-card">
+        <div class="car-img gradient-4">
+          <div class="badge">Auction</div>
+          <div class="heart">♡</div>
+          <span>— silhouette · 04 —</span>
+        </div>
+        <div class="car-meta-top"><span>1968 · 走行 22,000mi</span><span>N° 04</span></div>
+        <div class="car-title">Alfa Romeo Giulia GTV</div>
+        <div class="car-sub">ア ル フ ァ ロ メ オ</div>
+        <div class="car-row">
+          <span>Hyogo / Ashiya</span>
+          <span class="price">¥7,200,000</span>
+        </div>
+      </div>
+      <!-- Card 5 -->
+      <div class="car-card">
+        <div class="car-img gradient-5">
+          <div class="badge">Just In</div>
+          <div class="heart">♡</div>
+          <span>— silhouette · 05 —</span>
+        </div>
+        <div class="car-meta-top"><span>1990 · 走行 92,100km</span><span>N° 05</span></div>
+        <div class="car-title">Nissan Skyline GT-R R32</div>
+        <div class="car-sub">ス カ イ ラ イ ン · G T R</div>
+        <div class="car-row">
+          <span>Saitama / Kawagoe</span>
+          <span class="price">¥18,500,000</span>
+        </div>
+      </div>
+      <!-- Card 6 -->
+      <div class="car-card">
+        <div class="car-img gradient-6">
+          <div class="badge">Member</div>
+          <div class="heart">♡</div>
+          <span>— silhouette · 06 —</span>
+        </div>
+        <div class="car-meta-top"><span>1985 · 走行 54,300km</span><span>N° 06</span></div>
+        <div class="car-title">BMW M635 CSi</div>
+        <div class="car-sub">ビ ー エ ム ダ ブ リ ュ ー</div>
+        <div class="car-row">
+          <span>Tokyo / Minato</span>
+          <span class="price">¥9,400,000</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 04b · DETAIL ─────────── -->
+<section class="section" id="detail" style="background:var(--paper)">
+  <div class="section-head">
+    <div>
+      <div class="mono" style="color:var(--mute);margin-bottom:8px">04b — Vehicle Page</div>
+      <h2>Each One, a <em>Dossier</em>.</h2>
+    </div>
+    <div class="num">§ 04b / 05</div>
+  </div>
+
+  <div class="browser-frame detail-wrap">
+    <div class="browser-bar">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="url">meisha.club / listing / 02-toyota-2000gt-mf10</div>
+    </div>
+
+    <div class="detail-hero">
+      <div class="tag">N° 02 / 06 · MEISHA COLLECTION</div>
+      <div class="tag-r">PRESS &nbsp;←&nbsp; FOR FULL GALLERY</div>
+      <svg class="car-svg" viewBox="0 0 800 240" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bodyG" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#f0d8a8"/>
+            <stop offset="1" stop-color="#a07634"/>
+          </linearGradient>
+        </defs>
+        <!-- body -->
+        <path d="M40 170 Q60 130 130 120 L240 100 Q360 60 480 80 L640 100 Q720 110 760 150 L760 180 L40 180 Z"
+              fill="url(#bodyG)" stroke="#fff" stroke-opacity=".25" stroke-width="1"/>
+        <!-- windows -->
+        <path d="M200 120 Q280 80 380 80 L500 90 L540 122 L220 122 Z" fill="#fff" fill-opacity=".15" stroke="#fff" stroke-opacity=".4"/>
+        <!-- wheels -->
+        <circle cx="180" cy="180" r="36" fill="#1a1a17"/>
+        <circle cx="180" cy="180" r="22" fill="#3d4226" stroke="#b9923f" stroke-width="1"/>
+        <circle cx="180" cy="180" r="6" fill="#b9923f"/>
+        <circle cx="620" cy="180" r="36" fill="#1a1a17"/>
+        <circle cx="620" cy="180" r="22" fill="#3d4226" stroke="#b9923f" stroke-width="1"/>
+        <circle cx="620" cy="180" r="6" fill="#b9923f"/>
+        <!-- highlights -->
+        <path d="M60 160 L740 160" stroke="#fff" stroke-opacity=".25"/>
+        <path d="M120 150 L150 150" stroke="#fff" stroke-opacity=".6" stroke-width="2"/>
+      </svg>
+      <div class="pager"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+    </div>
+
+    <div class="detail-body">
+      <div class="detail-left">
+        <div class="crumb">Collection / Vintage / Toyota</div>
+        <h2>Toyota <em>2000GT</em><br>MF10 / 1972</h2>
+        <div class="jp-name">ト ヨ タ ・ 2 0 0 0 G T</div>
+        <p>
+          ヤマハと共同開発された日本初の本格的GTカー。最終生産モデルに近い後期型で、
+          フロントノーズ・ヘッドライトカバー共にオリジナル状態を保持。
+          A matching-numbers example with a documented single-owner history,
+          recently serviced by a specialist in Yokohama.
+        </p>
+
+        <div class="spec-table">
+          <div class="spec-row"><div class="k">Year</div><div class="v">1972</div><div class="v-jp">昭 和 47</div></div>
+          <div class="spec-row"><div class="k">Mileage</div><div class="v">64,800 km</div><div class="v-jp">実 走 行</div></div>
+          <div class="spec-row"><div class="k">Engine</div><div class="v">2.0L L6 / 3M-B</div><div class="v-jp">直 列 六 気 筒</div></div>
+          <div class="spec-row"><div class="k">Transmission</div><div class="v">5-Speed Manual</div><div class="v-jp">M T</div></div>
+          <div class="spec-row"><div class="k">Exterior</div><div class="v">Solar Red</div><div class="v-jp">赤</div></div>
+          <div class="spec-row"><div class="k">Interior</div><div class="v">Tan Leather</div><div class="v-jp">本 革</div></div>
+          <div class="spec-row"><div class="k">Location</div><div class="v">Yokohama, JP</div><div class="v-jp">横 浜</div></div>
+          <div class="spec-row"><div class="k">VIN</div><div class="v">MF10-101•••</div><div class="v-jp">車 台 番 号</div></div>
+        </div>
+      </div>
+
+      <div class="detail-right">
+        <div class="price-card">
+          <div class="label">Asking Price</div>
+          <div class="price">¥138,000,000<small>~</small></div>
+          <div class="tax">税込 / 名義変更費用別途</div>
+
+          <div class="divider"></div>
+
+          <div class="label">Listed by</div>
+          <div class="seller" style="margin-top:14px">
+            <div class="seller-ava">K</div>
+            <div class="seller-meta">
+              <div class="n">Kanagawa Classic Motors</div>
+              <div class="loc">Yokohama · Member since '18</div>
+            </div>
+          </div>
+
+          <button class="btn rust">問い合わせる / Enquire</button>
+          <button class="btn ghost">商談を予約 / Book a Viewing</button>
+          <button class="btn ghost">お気に入りに保存 ♡</button>
+
+          <div class="divider"></div>
+          <div class="label">Inspection</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:14px;line-height:1.6;margin-top:8px;color:var(--char)">
+            Third-party report available on request. Pre-purchase inspection arranged in-house.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 04c · SEARCH ─────────── -->
+<section class="section" id="search">
+  <div class="section-head">
+    <div>
+      <div class="mono" style="color:var(--mute);margin-bottom:8px">04c — Discover</div>
+      <h2>Find the <em>One</em>.</h2>
+    </div>
+    <div class="num">§ 04c / 05</div>
+  </div>
+
+  <div class="search-panel">
+    <aside class="search-side">
+      <h4>Refine</h4>
+      <div class="fset">
+        <div class="ft">Era · 年代</div>
+        <label><span>1950 — 1969</span><span class="cnt">42</span><input type="checkbox"></label>
+        <label><span>1970 — 1979</span><span class="cnt">186</span><input type="checkbox" checked></label>
+        <label><span>1980 — 1989</span><span class="cnt">312</span><input type="checkbox" checked></label>
+        <label><span>1990 — 1999</span><span class="cnt">428</span><input type="checkbox"></label>
+        <label><span>2000 — Current</span><span class="cnt">316</span><input type="checkbox"></label>
+      </div>
+      <div class="fset">
+        <div class="ft">Origin · 仕向地</div>
+        <label><span>Japan · JDM</span><span class="cnt">412</span><input type="checkbox" checked></label>
+        <label><span>Germany</span><span class="cnt">298</span><input type="checkbox"></label>
+        <label><span>Italy</span><span class="cnt">142</span><input type="checkbox"></label>
+        <label><span>UK</span><span class="cnt">98</span><input type="checkbox"></label>
+        <label><span>USA</span><span class="cnt">76</span><input type="checkbox"></label>
+      </div>
+      <div class="fset">
+        <div class="ft">Price · 価格帯 (¥M)</div>
+        <div class="range">
+          <input placeholder="2.0"><span>—</span><input placeholder="20.0">
+        </div>
+      </div>
+      <div class="fset">
+        <div class="ft">Transmission</div>
+        <label><span>Manual</span><span class="cnt">486</span><input type="checkbox" checked></label>
+        <label><span>Automatic</span><span class="cnt">798</span><input type="checkbox"></label>
+      </div>
+    </aside>
+
+    <div class="search-main">
+      <div class="search-bar">
+        <input placeholder="Search by make, model, or keyword — e.g. Skyline R32">
+        <button>Search</button>
+      </div>
+      <div class="search-tags">
+        <div class="tag-pill">1970s <span class="x">×</span></div>
+        <div class="tag-pill">1980s <span class="x">×</span></div>
+        <div class="tag-pill">JDM <span class="x">×</span></div>
+        <div class="tag-pill">Manual <span class="x">×</span></div>
+        <div class="tag-pill" style="background:var(--ink);color:var(--ivory);border-color:var(--ink)">498 Results</div>
+      </div>
+
+      <div class="mini-cards">
+        <div class="mini-card">
+          <div class="mini-img gradient-5" style="background:linear-gradient(135deg,#b9923f,#7d621d)"></div>
+          <div class="mini-body">
+            <div class="mt">Datsun 240Z</div>
+            <div class="mj">フ ェ ア レ デ ィ Z</div>
+            <div class="mp">¥8,200,000</div>
+            <div class="mmeta">1971 · 56,000km</div>
+          </div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-img gradient-1" style="background:linear-gradient(135deg,#7c8366,#3d4226)"></div>
+          <div class="mini-body">
+            <div class="mt">Mazda RX-7 FC3S</div>
+            <div class="mj">ア ン フ ィ ニ</div>
+            <div class="mp">¥4,800,000</div>
+            <div class="mmeta">1989 · 68,400km</div>
+          </div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-img gradient-4" style="background:linear-gradient(135deg,#a14a2a,#6e2f15)"></div>
+          <div class="mini-body">
+            <div class="mt">Honda S800 Coupe</div>
+            <div class="mj">ホ ン ダ · エ ス エ イ ト</div>
+            <div class="mp">¥3,900,000</div>
+            <div class="mmeta">1968 · 42,200km</div>
+          </div>
+        </div>
+        <div class="mini-card">
+          <div class="mini-img gradient-3" style="background:linear-gradient(135deg,#5e6d7a,#2c3a47)"></div>
+          <div class="mini-body">
+            <div class="mt">Toyota Sports 800</div>
+            <div class="mj">ヨ タ 八</div>
+            <div class="mp">¥5,200,000</div>
+            <div class="mmeta">1969 · 31,000km</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── 05 · MOBILE ─────────── -->
+<section class="section" id="mobile" style="background:var(--paper)">
+  <div class="section-head">
+    <div>
+      <div class="mono" style="color:var(--mute);margin-bottom:8px">05 — Mobile App</div>
+      <h2>In the <em>Glove Box</em>.</h2>
+    </div>
+    <div class="num">§ 05 / 05</div>
+  </div>
+
+  <div class="mobile-row">
+    <!-- Phone 1: Home -->
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="notch"></div>
+        <div class="m-top">
+          <span>9:41</span>
+          <div class="m-brand">MEISHA</div>
+          <span>●●●</span>
+        </div>
+        <div class="m-title">Today's <em>Picks</em></div>
+        <div class="m-sub">本 日 の 一 台</div>
+        <div class="m-scroll">
+          <div class="m-card">
+            <div class="m-img" style="background:linear-gradient(135deg,#7c8366,#3d4226)">
+              <span>N° 01 / FEATURED</span><span>♡</span>
+            </div>
+            <div class="m-body">
+              <div class="m-mt">Mercedes 560 SEC</div>
+              <div class="m-mj">1 9 8 9 · 世 田 谷</div>
+              <div class="m-row">
+                <span style="font-size:9px;color:var(--mute);letter-spacing:.2em">38,200 KM</span>
+                <span class="m-price">¥6.48M</span>
+              </div>
+            </div>
+          </div>
+          <div class="m-card">
+            <div class="m-img" style="background:linear-gradient(135deg,#a14a2a,#6e2f15)">
+              <span>N° 02 / NEW</span><span>♡</span>
+            </div>
+            <div class="m-body">
+              <div class="m-mt">Alfa Giulia GTV</div>
+              <div class="m-mj">1 9 6 8 · 芦 屋</div>
+              <div class="m-row">
+                <span style="font-size:9px;color:var(--mute);letter-spacing:.2em">22,000 MI</span>
+                <span class="m-price">¥7.20M</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="m-tab">
+          <div class="ti on"><span class="ic">⌂</span>Home</div>
+          <div class="ti"><span class="ic">⌕</span>Search</div>
+          <div class="ti"><span class="ic">♡</span>Saved</div>
+          <div class="ti"><span class="ic">◉</span>Me</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone 2: Detail -->
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="notch"></div>
+        <div class="m-top">
+          <span>←</span>
+          <div class="m-brand">DETAIL</div>
+          <span>♡</span>
+        </div>
+        <div class="p2-img">
+          <span>N° 02 / 06</span>
+          <div class="pg" style="left:50%;position:absolute;bottom:8px;transform:translateX(-50%);display:flex;gap:4px">
+            <span class="on" style="width:14px;height:2px;background:#fff;display:inline-block"></span>
+            <span style="width:14px;height:2px;background:rgba(255,255,255,.3);display:inline-block"></span>
+            <span style="width:14px;height:2px;background:rgba(255,255,255,.3);display:inline-block"></span>
+          </div>
+        </div>
+        <div class="p2-content">
+          <div class="p2-title">Toyota <em>2000GT</em></div>
+          <div class="p2-sub">ト ヨ タ ・ 2 0 0 0 G T</div>
+          <div class="p2-price">¥138,000,000</div>
+          <div class="p2-specs">
+            <div><span>Year</span><b>1972</b></div>
+            <div><span>Km</span><b>64,800</b></div>
+            <div><span>Engine</span><b>2.0L L6</b></div>
+            <div><span>Trans</span><b>5MT</b></div>
+          </div>
+        </div>
+        <div class="p2-actions" style="margin-top:auto">
+          <button>問い合わせる · Enquire</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phone 3: Search -->
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="notch"></div>
+        <div class="m-top">
+          <span>9:41</span>
+          <div class="m-brand">DISCOVER</div>
+          <span>◐</span>
+        </div>
+        <div class="m-title">What are you <em>seeking</em>?</div>
+        <div class="m-sub">カ テ ゴ リ ー で 探 す</div>
+        <div class="p3-search">
+          <span style="color:var(--mute)">⌕</span>
+          <input placeholder="Make / Model / Year">
+        </div>
+        <div class="p3-cat">
+          <div class="ct" style="background:linear-gradient(135deg,#7c8366,#3d4226)">
+            <div class="ct-l">Vintage</div><div class="ct-s">1 9 5 0 — 6 9</div>
+          </div>
+          <div class="ct" style="background:linear-gradient(135deg,#a14a2a,#6e2f15)">
+            <div class="ct-l">Classic</div><div class="ct-s">1 9 7 0 — 8 9</div>
+          </div>
+          <div class="ct" style="background:linear-gradient(135deg,#3e3e3a,#1a1a17)">
+            <div class="ct-l">Youngtimer</div><div class="ct-s">1 9 9 0 — 0 9</div>
+          </div>
+          <div class="ct" style="background:linear-gradient(135deg,#b9923f,#7d621d)">
+            <div class="ct-l">Modern</div><div class="ct-s">2 0 1 0 —</div>
+          </div>
+        </div>
+        <div class="m-tab" style="margin-top:auto">
+          <div class="ti"><span class="ic">⌂</span>Home</div>
+          <div class="ti on"><span class="ic">⌕</span>Search</div>
+          <div class="ti"><span class="ic">♡</span>Saved</div>
+          <div class="ti"><span class="ic">◉</span>Me</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────── FOOTER ─────────── -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="brand-f">M<em>EISHA</em></div>
+      <div class="tag-f">名 車 倶 楽 部</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:14px;margin-top:24px;max-width:380px;line-height:1.7;color:#bcb4a2">
+        A members-led marketplace for storied automobiles in Japan. Curated listings,
+        verified sellers, and a quieter way to find your next one.
+      </p>
+    </div>
+    <div>
+      <h5>Marketplace</h5>
+      <ul><li>Browse</li><li>Sell a Car</li><li>Auctions</li><li>Concierge</li></ul>
+    </div>
+    <div>
+      <h5>Club</h5>
+      <ul><li>Membership</li><li>Garage Visits</li><li>Editorial</li><li>Events</li></ul>
+    </div>
+    <div>
+      <h5>Studio</h5>
+      <ul><li>About</li><li>Press</li><li>Contact</li><li>Careers</li></ul>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <span>© 2026 MEISHA / 名車倶楽部 — Tokyo</span>
+    <span>Privacy · Terms · Specified Commercial Transactions Act</span>
+  </div>
+</footer>
+
+</body>
+</html>
